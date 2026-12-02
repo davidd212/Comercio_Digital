@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portal de servicios para la ciudadanía de Guasave."
+    />
+    <title>Ciudadano Guasavense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Public+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes help-panel-appear {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      #help-panel:not([hidden]) {
+        animation: help-panel-appear 180ms ease-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #help-panel:not([hidden]) {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#fbfbf8] font-['Public_Sans',sans-serif] text-[#0a1f44]">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:shadow-lg"
+      href="#contenido"
+    >
+      Saltar al contenido
+    </a>
+
+    <header class="relative w-full bg-[#fbfbf8]">
+      <div
+        class="flex flex-col gap-1 bg-[#0a1f44] px-6 py-[14px] text-white sm:px-10 lg:px-16 xl:flex-row xl:items-center xl:gap-8 xl:px-24 xl:py-3"
+      >
+        <p class="text-base font-semibold leading-6 xl:flex-1">
+          GUASAVE, SINALOA · GOBIERNO MUNICIPAL
+        </p>
+        <nav
+          class="flex flex-wrap gap-5 xl:gap-7"
+          aria-label="Enlaces institucionales"
+        >
+          <a class="flex min-h-11 items-center text-base underline" href="#transparencia">Transparencia</a>
+          <a class="flex min-h-11 items-center text-base underline" href="#accesibilidad">Accesibilidad</a>
+          <a class="flex min-h-11 items-center text-base underline" href="#ayuda">Ayuda</a>
+        </nav>
+      </div>
+      <div
+        class="relative mx-auto flex w-full flex-col items-stretch gap-5 px-6 py-5 sm:px-10 lg:px-16 xl:min-h-[92px] xl:flex-row xl:items-center xl:gap-5 xl:px-24"
+      >
+        <div id="iniciar-sesion" class="flex w-full items-center justify-between xl:w-auto">
+          <a
+            class="flex shrink-0 items-center gap-3 overflow-hidden"
+            href="#inicio"
+            aria-label="Ciudadano Guasavense, inicio"
+          >
+            <span
+              class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#12408a] xl:size-14"
+              aria-hidden="true"
+            >
+              <img class="xl:hidden" src="./assets/ciudadano-guasavense-mobile.svg" width="38" height="38" alt="" />
+              <img class="hidden xl:block" src="./assets/ciudadano-guasavense.svg" width="44" height="44" alt="" />
+            </span>
+            <span
+              class="font-['Fraunces',serif] text-[21px] font-semibold leading-[1.09] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[25px]"
+            >
+              <span class="block">Ciudadano</span>
+              <span class="block">Guasavense</span>
+            </span>
+          </a>
+          <a
+            class="flex min-h-11 items-center text-base font-semibold leading-[1.5] text-[#12408a] underline xl:hidden"
+            href="#iniciar-sesion"
+          >
+            Iniciar<br />sesión
+          </a>
+        </div>
+
+        <nav
+          class="hidden flex-1 items-center justify-end gap-[25px] xl:flex"
+          aria-label="Navegación principal"
+        >
+          <a
+            class="flex min-h-11 items-center justify-center text-[17px] font-semibold underline underline-offset-2"
+            href="#inicio"
+            aria-current="page"
+          >
+            Inicio
+          </a>
+          <a
+            class="flex min-h-11 items-center justify-center text-[17px] underline underline-offset-2"
+            href="#tramites"
+          >
+            Trámites
+          </a>
+          <a
+            class="flex min-h-11 items-center justify-center text-[17px] underline underline-offset-2"
+            href="#pagos"
+          >
+            Pagos
+          </a>
+          <a
+            class="flex min-h-11 items-center justify-center text-[17px] underline underline-offset-2"
+            href="#reportes"
+          >
+            Reportes
+          </a>
+          <a
+            class="flex min-h-11 items-center justify-center whitespace-nowrap text-[17px] underline underline-offset-2"
+            href="#mis-tramites"
+          >
+            Mis trámites
+          </a>
+        </nav>
+
+        <a
+          class="ml-5 hidden min-h-[52px] shrink-0 items-center justify-center rounded-lg bg-[#12408a] px-6 py-[14px] text-lg font-semibold leading-[1.5] text-white transition-colors hover:bg-[#0e3471] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12408a] xl:flex"
+          href="#iniciar-sesion"
+        >
+          Iniciar sesión
+        </a>
+
+        <nav
+          class="flex w-full flex-wrap gap-x-4 gap-y-2 xl:hidden"
+          aria-label="Navegación móvil"
+        >
+          <a class="flex min-h-11 items-center text-[17px] underline" href="#inicio">Inicio</a>
+          <a class="flex min-h-11 items-center text-[17px] underline" href="#tramites">Trámites</a>
+          <a class="flex min-h-11 items-center text-[17px] underline" href="#pagos">Pagos</a>
+          <a class="flex min-h-11 items-center text-[17px] underline" href="#reportes">Reportes</a>
+          <a class="flex min-h-11 items-center text-[17px] underline" href="#mis-tramites">Mis trámites</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section
+        id="inicio"
+        class="relative flex w-full flex-col gap-6 overflow-hidden bg-[#12408a] px-6 pb-[21px] pt-10 text-white sm:px-10 lg:px-16 xl:flex-row xl:items-center xl:gap-11 xl:px-24 xl:pb-[45px] xl:pt-16"
+        aria-labelledby="hero-title"
+      >
+        <div class="flex w-full flex-col items-start gap-6 xl:min-w-0 xl:flex-1">
+          <p class="text-[17px] font-semibold leading-[1.5]">
+            Tierra del algodón · Gobierno en línea
+          </p>
+          <h1
+            id="hero-title"
+            class="font-['Fraunces',serif] text-[46px] font-semibold leading-[1.09] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[76px]"
+          >
+            Tus trámites,<br />sin hacer fila.
+          </h1>
+          <p class="text-lg leading-[1.5] xl:text-xl">
+            Paga, haz tus trámites y reporta lo que hace falta en tu comunidad.
+            Desde casa, las 24 horas.
+          </p>
+
+          <form
+            class="flex min-h-[68px] w-full items-center gap-2 rounded-full bg-white py-2 pl-[18px] pr-2 text-[#3a4a66] xl:pl-6"
+            action="#tramites"
+            role="search"
+          >
+            <label class="sr-only" for="busqueda-tramite">Buscar un trámite</label>
+            <input
+              id="busqueda-tramite"
+              class="min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-[#3a4a66]"
+              type="search"
+              placeholder="¿Qué trámite necesitas hacer?"
+              autocomplete="off"
+            />
+            <button
+              class="min-h-[52px] shrink-0 rounded-lg bg-[#ffd166] px-6 py-[14px] text-lg font-semibold leading-[1.5] text-[#0a1f44] hover:bg-[#ffca4d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              type="submit"
+            >
+              Buscar
+            </button>
+          </form>
+
+          <nav class="flex w-full flex-wrap gap-[10px]" aria-label="Búsquedas frecuentes">
+            <a class="flex min-h-[46px] items-center rounded-full border border-[#9bb6dc] px-[14px] py-[10px] text-base underline" href="#predial">Predial</a>
+            <a class="flex min-h-[46px] items-center rounded-full border border-[#9bb6dc] px-[14px] py-[10px] text-base underline" href="#constancia">Constancia de residencia</a>
+            <a class="flex min-h-[46px] items-center rounded-full border border-[#9bb6dc] px-[14px] py-[10px] text-base underline" href="#licencia">Licencia de funcionamiento</a>
+            <a class="flex min-h-[46px] items-center rounded-full border border-[#9bb6dc] px-[14px] py-[10px] text-base underline" href="#reportes">Reportar un bache</a>
+          </nav>
+
+          <p class="w-full rounded-lg border border-[#9bb6dc] px-[18px] py-[14px] text-base leading-6">
+            Aquí encuentras trámites y servicios del municipio de Guasave. Los
+            trámites estatales y federales se atienden en sus propios portales.
+          </p>
+        </div>
+
+        <figure class="flex w-full flex-col items-center xl:w-[390px] xl:shrink-0">
+          <div class="relative h-[280px] w-[245px] xl:h-[446px] xl:w-[390px]">
+            <div
+              class="absolute left-1/2 top-0 h-[446px] w-[390px] origin-top -translate-x-1/2 scale-[0.628] xl:scale-100"
+              aria-hidden="true"
+            >
+              <img class="absolute left-[103.5px] top-[149.9px] max-w-none" src="./assets/cotton-branch-stems.svg" width="178.286" height="273.001" alt="" />
+              <img class="absolute left-[107.7px] top-[178.3px] max-w-none" src="./assets/cotton-branch-leaves.svg" width="181.071" height="188.085" alt="" />
+              <img class="absolute left-[132.2px] top-[25.1px] max-w-none" src="./assets/cotton-boll-top.svg" width="160.558" height="153.911" alt="" />
+              <img class="absolute left-[32.1px] top-[128.1px] max-w-none" src="./assets/cotton-boll-left.svg" width="143.354" height="137.25" alt="" />
+              <img class="absolute left-[208.3px] top-[206.9px] max-w-none" src="./assets/cotton-boll-right.svg" width="144.529" height="136.47" alt="" />
+            </div>
+          </div>
+          <figcaption class="hidden text-base font-semibold leading-6 xl:block">
+            GUASAVE · TIERRA DEL ALGODÓN
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="relative h-9 w-full overflow-hidden bg-[#12408a]" aria-hidden="true">
+        <img class="absolute left-0 top-0 hidden max-w-none xl:block" src="./assets/cotton-wave.svg" width="1440" height="36" alt="" />
+        <img class="absolute left-0 top-0 max-w-none xl:hidden" src="./assets/cotton-wave-mobile.svg" width="390" height="36" alt="" />
+      </div>
+
+      <section
+        id="relevantes"
+        class="flex w-full flex-col gap-7 px-6 pb-[49px] pt-12 sm:px-10 lg:px-16 xl:flex-row xl:gap-16 xl:px-24 xl:pb-[66px] xl:pt-16"
+        aria-labelledby="relevantes-title"
+      >
+        <div class="flex w-full flex-col gap-4 xl:w-[310px] xl:shrink-0">
+          <h2 id="relevantes-title" class="font-['Fraunces',serif] text-4xl font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[44px]">
+            Relevantes y próximos a vencer
+          </h2>
+          <p class="text-lg leading-[1.5] text-[#3a4a66]">
+            Ten presentes estas fechas y evita contratiempos.
+          </p>
+        </div>
+        <div class="flex min-h-[619px] min-w-0 flex-1 flex-col xl:min-h-0">
+          <article class="flex flex-col gap-3 border-b border-[#bac9df] py-[22px] xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+            <div class="flex min-w-0 flex-col gap-[10px]">
+              <span class="w-fit rounded bg-[#ffd166] px-[10px] py-1 text-base font-semibold leading-6 text-[#0a1f44]"></span>
+              <h3 class="text-[21px] font-semibold leading-[1.5]">Descuento por pronto pago del predial</h3>
+            </div>
+            <a class="flex min-h-11 items-center text-lg font-semibold text-[#12408a] underline" href="#predial">Paga tu predial →</a>
+          </article>
+          <article class="flex flex-col gap-3 border-b border-[#bac9df] py-[22px] xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+            <div class="flex min-w-0 flex-col gap-[10px]">
+              <span class="w-fit rounded bg-[#ffd166] px-[10px] py-1 text-base font-semibold leading-6 text-[#0a1f44]"></span>
+              <h3 class="text-[21px] font-semibold leading-[1.5]">Renovación de licencia de funcionamiento</h3>
+            </div>
+            <a class="flex min-h-11 items-center text-lg font-semibold text-[#12408a] underline" href="#licencia">Renueva tu licencia →</a>
+          </article>
+          <article class="flex flex-col gap-3 border-b border-[#bac9df] py-[22px] xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+            <div class="flex min-w-0 flex-col gap-[10px]">
+              <span class="w-fit rounded bg-[#ffd166] px-[10px] py-1 text-base font-semibold leading-6 text-[#0a1f44]"></span>
+              <h3 class="text-[21px] font-semibold leading-[1.5]">Pago de derechos y servicios municipales</h3>
+            </div>
+            <a class="flex min-h-11 items-center text-lg font-semibold text-[#12408a] underline" href="#pagos">Consulta y paga →</a>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="tramites"
+        class="flex w-full flex-col gap-8 px-6 pb-[59px] pt-10 sm:px-10 lg:px-16 xl:px-24 xl:pb-[81px] xl:pt-12"
+        aria-labelledby="servicios-title"
+      >
+        <h2 id="servicios-title" class="font-['Fraunces',serif] text-[40px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[46px]">
+          Lo que más hace la gente
+        </h2>
+        <div class="flex w-full flex-col items-start gap-7 xl:flex-row xl:gap-12">
+          <article id="predial" class="relative flex w-full flex-col items-start gap-5 overflow-hidden rounded-xl bg-[#0a1f44] px-6 py-9 text-white xl:h-[387px] xl:w-[470px] xl:shrink-0 xl:p-9">
+            <div class="pointer-events-none absolute left-[172px] top-[110px] h-[220px] w-[220px] overflow-hidden opacity-[0.12] xl:left-[240px] xl:h-[300px] xl:w-[300px]" aria-hidden="true">
+              <img class="origin-top-left scale-[0.733] xl:scale-100" src="./assets/cotton-watermark.svg" width="300" height="300" alt="" />
+            </div>
+            <p class="relative text-[17px] font-semibold leading-[1.5]">Tu contribución se queda en Guasave</p>
+            <h3 class="relative font-['Fraunces',serif] text-[42px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[52px]">Pago de<br />predial</h3>
+            <p class="relative text-lg leading-[1.5]">Consulta tu adeudo y paga de forma segura, sin ir a una oficina.</p>
+            <a class="relative flex min-h-[52px] items-center rounded-lg bg-[#ffd166] px-6 py-[14px] text-lg font-semibold leading-[1.5] text-[#0a1f44] hover:bg-[#ffca4d]" href="#pagos">Paga tu predial →</a>
+          </article>
+
+          <div class="flex min-w-0 flex-1 flex-col">
+            <article id="licencia" class="flex flex-col gap-[6px] border-b border-[#bac9df] py-[18px]">
+              <h3 class="font-['Fraunces',serif] text-2xl font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[26px]">Licencia de funcionamiento</h3>
+              <p class="text-lg leading-[1.5] text-[#3a4a66]">Abre o renueva el permiso de tu negocio.</p>
+              <a class="flex min-h-11 items-center text-lg font-semibold text-[#12408a] underline" href="#licencia">Consulta los requisitos →</a>
+            </article>
+            <article id="constancia" class="flex flex-col gap-[6px] border-b border-[#bac9df] py-[18px]">
+              <h3 class="font-['Fraunces',serif] text-2xl font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[26px]">Constancia de residencia</h3>
+              <p class="text-lg leading-[1.5] text-[#3a4a66]">Acredita que vives en el municipio.</p>
+              <a class="flex min-h-11 items-center text-lg font-semibold text-[#12408a] underline" href="#constancia">Solicita tu constancia →</a>
+            </article>
+            <article id="reportes" class="flex flex-col gap-[6px] border-b border-[#bac9df] py-[18px]">
+              <h3 class="font-['Fraunces',serif] text-2xl font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[26px]">Reportar una falla</h3>
+              <p class="text-lg leading-[1.5] text-[#3a4a66]">Avísanos de baches, alumbrado o fugas.</p>
+              <a class="flex min-h-11 items-center text-lg font-semibold text-[#12408a] underline" href="#seguimiento">Levanta un reporte →</a>
+            </article>
+            <article id="pagos" class="flex flex-col gap-[6px] border-b border-[#bac9df] py-[18px]">
+              <h3 class="font-['Fraunces',serif] text-2xl font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[26px]">Mis pagos y comprobantes</h3>
+              <p class="text-lg leading-[1.5] text-[#3a4a66]">Consulta tus pagos y descarga tus recibos.</p>
+              <a class="flex min-h-11 items-center text-lg font-semibold text-[#12408a] underline" href="#pagos">Ve tus comprobantes →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="seguimiento"
+        class="flex w-full flex-col gap-8 bg-[#e8f0fa] px-6 py-12 sm:px-10 lg:px-16 xl:px-24 xl:py-[72px]"
+        aria-labelledby="seguimiento-title"
+      >
+        <h2 id="seguimiento-title" class="font-['Fraunces',serif] text-[40px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[46px]">
+          Si lo reportas, lo ves avanzar
+        </h2>
+        <div class="flex min-h-[863px] w-full flex-col items-start gap-8 xl:min-h-[384px] xl:flex-row xl:gap-10">
+          <form id="mis-tramites" class="flex w-full flex-col items-start gap-4 overflow-hidden rounded-xl border border-[#bac9df] bg-white px-6 py-8 xl:w-[400px] xl:shrink-0" action="#seguimiento">
+            <h3 class="font-['Fraunces',serif] text-[30px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1]">Consulta tu folio</h3>
+            <p class="text-lg leading-[1.5] text-[#3a4a66]">Conoce en qué va tu reporte con el número que recibiste.</p>
+            <label class="w-full text-[17px] font-semibold leading-[1.5]" for="folio">Número de folio</label>
+            <input id="folio" class="w-full rounded-md border-[1.5px] border-[#3a4a66] px-4 py-[14px] text-lg text-[#3a4a66] outline-none focus:border-[#12408a] focus:ring-2 focus:ring-[#12408a]/20" type="text" name="folio" placeholder="GSV-0000-0000" />
+            <button class="flex min-h-[52px] w-full items-center justify-center rounded-lg bg-[#12408a] px-6 py-[14px] text-lg font-semibold leading-[1.5] text-white hover:bg-[#0e3471]" type="submit">Consultar folio</button>
+          </form>
+
+          <div class="flex w-full min-w-0 flex-1 flex-col items-start gap-4">
+            <h3 class="font-['Fraunces',serif] text-[26px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1]">Así puedes seguir tu reporte</h3>
+            <p class="text-base leading-[1.5] text-[#3a4a66]">Ejemplo ilustrativo · No son reportes reales</p>
+            <div class="w-full overflow-x-auto">
+              <table class="w-full min-w-[342px] table-fixed border-collapse text-left">
+                <thead class="bg-[#0a1f44] text-base font-semibold leading-[1.5] text-white">
+                  <tr>
+                    <th class="w-[112px] px-1 py-3 xl:w-[205px] xl:px-3">Folio</th>
+                    <th class="w-[120px] px-1 py-3 xl:w-auto xl:px-3">Reporte</th>
+                    <th class="w-[110px] px-1 py-3 xl:w-[160px] xl:px-3">Estatus</th>
+                  </tr>
+                </thead>
+                <tbody class="text-base leading-[1.5] text-[#0a1f44] xl:text-lg">
+                  <tr class="border-b border-[#bac9df]">
+                    <td class="px-1 py-5 xl:px-3">GSV-2026-0142</td>
+                    <td class="px-1 py-5 xl:px-3">Alumbrado público</td>
+                    <td class="px-1 py-5 font-semibold xl:px-3">Recibido</td>
+                  </tr>
+                  <tr class="border-b border-[#bac9df]">
+                    <td class="px-1 py-5 xl:px-3">GSV-2026-0138</td>
+                    <td class="px-1 py-5 xl:px-3">Bache en calle</td>
+                    <td class="px-1 py-5 font-semibold xl:px-3">En revisión</td>
+                  </tr>
+                  <tr class="border-b border-[#bac9df]">
+                    <td class="px-1 py-5 xl:px-3">GSV-2026-0105</td>
+                    <td class="px-1 py-5 xl:px-3">Recolección de basura</td>
+                    <td class="px-1 py-5 font-semibold xl:px-3">Resuelto</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <a class="inline-flex items-center text-lg font-semibold text-[#12408a] underline" href="#reportes">Reporta una falla en tu colonia →</a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="como-funciona"
+        class="flex w-full flex-col gap-8 px-6 py-14 sm:px-10 lg:px-16 xl:gap-11 xl:px-24 xl:py-20"
+        aria-labelledby="pasos-title"
+      >
+        <h2 id="pasos-title" class="font-['Fraunces',serif] text-[40px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[46px]">
+          Tu próximo trámite empieza aquí
+        </h2>
+        <div class="flex w-full flex-col gap-8 xl:flex-row xl:gap-12">
+          <article class="flex w-full items-start gap-[18px] xl:flex-1 xl:flex-col xl:gap-5">
+            <div class="relative size-[90px] shrink-0">
+              <img class="absolute left-0 top-0" src="./assets/cotton-step.svg" width="90" height="90" alt="" />
+              <span class="absolute left-9 top-5 text-[28px] font-semibold leading-[1.5] text-[#12408a]">1</span>
+            </div>
+            <div class="flex min-w-0 flex-col gap-3">
+              <h3 class="font-['Fraunces',serif] text-[26px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[28px]">Encuentra tu trámite</h3>
+              <p class="text-lg leading-[1.5] text-[#3a4a66]">Busca lo que necesitas y revisa los requisitos antes de empezar.</p>
+            </div>
+          </article>
+          <article class="flex w-full items-start gap-[18px] xl:flex-1 xl:flex-col xl:gap-5">
+            <div class="relative size-[90px] shrink-0">
+              <img class="absolute left-0 top-0" src="./assets/cotton-step.svg" width="90" height="90" alt="" />
+              <span class="absolute left-9 top-5 text-[28px] font-semibold leading-[1.5] text-[#12408a]">2</span>
+            </div>
+            <div class="flex min-w-0 flex-col gap-3">
+              <h3 class="font-['Fraunces',serif] text-[26px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[28px]">Completa tu solicitud</h3>
+              <p class="text-lg leading-[1.5] text-[#3a4a66]">Llena tus datos y agrega los documentos que te pedimos.</p>
+            </div>
+          </article>
+          <article class="flex w-full items-start gap-[18px] xl:flex-1 xl:flex-col xl:gap-5">
+            <div class="relative size-[90px] shrink-0">
+              <img class="absolute left-0 top-0" src="./assets/cotton-step.svg" width="90" height="90" alt="" />
+              <span class="absolute left-9 top-5 text-[28px] font-semibold leading-[1.5] text-[#12408a]">3</span>
+            </div>
+            <div class="flex min-w-0 flex-col gap-3">
+              <h3 class="font-['Fraunces',serif] text-[26px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[28px]">Recibe y da seguimiento</h3>
+              <p class="text-lg leading-[1.5] text-[#3a4a66]">Guarda tu folio. Consulta el avance y recibe tu respuesta en línea.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="ayuda"
+        class="flex w-full flex-col gap-8 bg-[#e8f0fa] px-6 py-12 sm:px-10 lg:px-16 xl:px-24 xl:py-[72px]"
+        aria-labelledby="faq-title"
+      >
+        <h2 id="faq-title" class="font-['Fraunces',serif] text-[40px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[46px]">
+          Resolvemos tus dudas
+        </h2>
+        <div class="flex min-h-[836px] w-full flex-col items-start gap-8 xl:min-h-0 xl:flex-row xl:gap-14">
+          <div class="flex w-full min-w-0 flex-1 flex-col" id="faq-list">
+            <details class="faq-item border-b border-[#bac9df] py-6" name="faq" open>
+              <summary class="flex cursor-pointer list-none items-start gap-4 text-[22px] font-semibold leading-[1.5]">
+                <span class="flex-1">¿Necesito una cuenta para hacer un trámite?</span>
+                <span class="faq-indicator text-2xl text-[#12408a]" aria-hidden="true"></span>
+              </summary>
+              <p class="mt-4 text-lg leading-[1.5] text-[#3a4a66]">
+                Puedes consultar requisitos sin una cuenta. Para enviar solicitudes y guardar tu historial, inicia sesión o crea tu cuenta.
+              </p>
+            </details>
+            <details class="faq-item border-b border-[#bac9df] py-6" name="faq">
+              <summary class="flex cursor-pointer list-none items-start gap-4 text-[22px] font-semibold leading-[1.5]">
+                <span class="flex-1">¿Cómo obtengo mi comprobante de pago?</span>
+                <span class="faq-indicator text-2xl text-[#12408a]" aria-hidden="true"></span>
+              </summary>
+              <p class="mt-4 text-lg leading-[1.5] text-[#3a4a66]">
+                Entra a Mis pagos y comprobantes, busca tu pago y descarga tu recibo.
+              </p>
+            </details>
+            <details class="faq-item border-b border-[#bac9df] py-6" name="faq">
+              <summary class="flex cursor-pointer list-none items-start gap-4 text-[22px] font-semibold leading-[1.5]">
+                <span class="flex-1">¿Qué hago si no encuentro mi trámite?</span>
+                <span class="faq-indicator text-2xl text-[#12408a]" aria-hidden="true"></span>
+              </summary>
+              <p class="mt-4 text-lg leading-[1.5] text-[#3a4a66]">
+                Escríbenos en Ventanilla 24/7. Te ayudamos a encontrar el servicio o la oficina que puede atenderte.
+              </p>
+            </details>
+          </div>
+
+          <aside id="contacto" class="relative flex w-full flex-col items-start gap-6 overflow-hidden rounded-xl bg-[#12408a] px-6 py-9 text-white xl:w-[420px] xl:shrink-0 xl:px-8">
+            <img class="pointer-events-none absolute left-[170px] top-[75px]" src="./assets/cotton-help-watermark.svg" width="250" height="250" alt="" aria-hidden="true" />
+            <p class="relative text-lg font-semibold leading-[1.5]">Ventanilla 24/7</p>
+            <h3 class="relative font-['Fraunces',serif] text-4xl font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1] xl:text-[40px]">Estamos para ayudarte</h3>
+            <p class="relative text-lg leading-[1.5]">Si no sabes por dónde empezar, aquí te orientamos.</p>
+            <a class="relative flex min-h-[52px] w-full items-center rounded-lg bg-[#ffd166] px-3 py-[14px] text-lg font-semibold leading-[1.5] text-[#0a1f44] hover:bg-[#ffca4d] xl:w-fit xl:px-6" href="#contacto">Contactar atención ciudadana</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="flex w-full flex-col gap-10 bg-[#0a1f44] px-6 pb-8 pt-12 text-white sm:px-10 lg:px-16 xl:px-24 xl:pt-16">
+      <div class="flex min-h-[859px] w-full flex-col items-start gap-9 xl:min-h-0 xl:flex-row xl:gap-16">
+        <div class="flex w-full flex-col items-start gap-5 xl:w-[300px] xl:shrink-0">
+          <a class="flex items-center gap-3" href="#inicio" aria-label="Ciudadano Guasavense, inicio">
+            <span class="flex size-14 items-center justify-center rounded-lg bg-[#12408a]">
+              <img src="./assets/ciudadano-guasavense.svg" width="44" height="44" alt="" />
+            </span>
+            <span class="font-['Fraunces',serif] text-[25px] font-semibold leading-[1.15] [font-variation-settings:'SOFT'_0,'WONK'_1]">Ciudadano<br />Guasavense</span>
+          </a>
+          <p class="text-lg leading-[1.5]">Tu gobierno, más cerca de ti.<br />Guasave, Sinaloa.</p>
+        </div>
+
+        <nav class="flex w-full flex-col gap-8 xl:flex-1 xl:flex-row xl:gap-16" aria-label="Enlaces del pie de página">
+          <div class="flex flex-col gap-2 xl:flex-1">
+            <h2 class="text-[22px] font-semibold leading-[1.5]">Servicios</h2>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#tramites">Trámites</a>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#pagos">Pagos</a>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#reportes">Reportes</a>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#mis-tramites">Mis trámites</a>
+          </div>
+          <div class="flex flex-col gap-2 xl:flex-1">
+            <h2 class="text-[22px] font-semibold leading-[1.5]">Información</h2>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#ayuda">Ayuda y contacto</a>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#denuncia">Denuncia contra servidores públicos</a>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#transparencia">Transparencia</a>
+          </div>
+          <div class="flex flex-col gap-2 xl:flex-1">
+            <h2 class="text-[22px] font-semibold leading-[1.5]">Marco legal</h2>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#aviso-privacidad">Aviso de privacidad</a>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#terminos">Términos</a>
+            <a class="flex min-h-11 items-center text-[17px] underline" href="#accesibilidad">Accesibilidad</a>
+          </div>
+        </nav>
+      </div>
+      <div class="w-full border-t border-[#51698e] pt-6">
+        <p class="text-base leading-[1.5]">
+          © Gobierno Municipal de Guasave. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-4 sm:right-6">
+      <section
+        id="help-panel"
+        class="max-h-[70vh] w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-[#0a1f44]/10 sm:w-[360px]"
+        role="dialog"
+        aria-labelledby="help-panel-title"
+        aria-describedby="help-panel-description"
+        aria-modal="false"
+        hidden
+      >
+        <div class="flex items-center justify-between bg-[#0a1f44] px-5 py-4 text-white">
+          <div class="flex items-center gap-3">
+            <span class="flex size-10 items-center justify-center rounded-full bg-[#12408a]">
+              <img src="./assets/cotton-help-badge.svg" width="30" height="30" alt="" />
+            </span>
+            <div>
+              <h2 id="help-panel-title" class="font-semibold leading-5">Ventanilla Guasave</h2>
+              <p class="text-sm text-[#d7e4f7]">Orientación en línea</p>
+            </div>
+          </div>
+          <button
+            id="help-panel-close"
+            class="flex size-10 items-center justify-center rounded-full text-2xl leading-none hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            type="button"
+            aria-label="Cerrar ayuda"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="max-h-[calc(70vh-72px)] overflow-y-auto p-5">
+          <div class="mb-5 rounded-2xl rounded-tl-sm bg-[#e8f0fa] px-4 py-3">
+            <p id="help-panel-description" class="text-[15px] leading-6">
+              ¡Hola! ¿Qué necesitas resolver hoy? Elige una opción y te llevamos al lugar indicado.
+            </p>
+          </div>
+          <p class="mb-3 text-sm font-semibold text-[#3a4a66]">Accesos rápidos</p>
+          <nav class="overflow-hidden rounded-xl border border-[#d6deea]" aria-label="Opciones de ayuda">
+            <a class="flex min-h-12 items-center justify-between gap-3 border-b border-[#d6deea] px-4 py-3 text-[15px] hover:bg-[#f4f7fb] focus-visible:bg-[#f4f7fb] focus-visible:outline-none" href="#tramites">
+              <span>Buscar un trámite</span><span class="text-[#12408a]" aria-hidden="true">→</span>
+            </a>
+            <a class="flex min-h-12 items-center justify-between gap-3 border-b border-[#d6deea] px-4 py-3 text-[15px] hover:bg-[#f4f7fb] focus-visible:bg-[#f4f7fb] focus-visible:outline-none" href="#pagos">
+              <span>Pagos y comprobantes</span><span class="text-[#12408a]" aria-hidden="true">→</span>
+            </a>
+            <a class="flex min-h-12 items-center justify-between gap-3 border-b border-[#d6deea] px-4 py-3 text-[15px] hover:bg-[#f4f7fb] focus-visible:bg-[#f4f7fb] focus-visible:outline-none" href="#reportes">
+              <span>Reportar una falla</span><span class="text-[#12408a]" aria-hidden="true">→</span>
+            </a>
+            <a class="flex min-h-12 items-center justify-between gap-3 px-4 py-3 text-[15px] hover:bg-[#f4f7fb] focus-visible:bg-[#f4f7fb] focus-visible:outline-none" href="#ayuda">
+              <span>Preguntas frecuentes</span><span class="text-[#12408a]" aria-hidden="true">→</span>
+            </a>
+          </nav>
+          <p class="mt-4 text-center text-xs text-[#566783]">Gobierno Municipal de Guasave · Atención 24/7</p>
+        </div>
+      </section>
+
+      <button
+        id="help-launcher"
+        class="flex size-16 items-center justify-center rounded-full bg-[#ffd166] shadow-lg ring-1 ring-[#0a1f44]/10 transition-transform hover:scale-105 hover:bg-[#ffca4d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#12408a]"
+        type="button"
+        aria-label="Abrir ayuda de Ventanilla Guasave"
+        aria-expanded="false"
+        aria-controls="help-panel"
+      >
+        <img src="./assets/cotton-help-badge.svg" width="44" height="44" alt="" />
+      </button>
+    </div>
+
+    <script>
+      const searchInput = document.getElementById("busqueda-tramite");
+      const updateSearchPlaceholder = () => {
+        searchInput.placeholder = window.matchMedia("(max-width: 1279px)").matches
+          ? "¿Qué necesitas?"
+          : "¿Qué trámite necesitas hacer?";
+      };
+      updateSearchPlaceholder();
+      window.addEventListener("resize", updateSearchPlaceholder);
+
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        const indicator = item.querySelector(".faq-indicator");
+        const updateIndicator = () => {
+          indicator.textContent = item.open ? "−" : "+";
+        };
+        updateIndicator();
+        item.addEventListener("toggle", updateIndicator);
+      });
+
+      const helpLauncher = document.getElementById("help-launcher");
+      const helpPanel = document.getElementById("help-panel");
+      const helpPanelClose = document.getElementById("help-panel-close");
+      const closeHelpPanel = (returnFocus = true) => {
+        helpPanel.hidden = true;
+        helpLauncher.setAttribute("aria-expanded", "false");
+        if (returnFocus) helpLauncher.focus();
+      };
+
+      helpLauncher.addEventListener("click", () => {
+        const isOpening = helpPanel.hidden;
+        helpPanel.hidden = !isOpening;
+        helpLauncher.setAttribute("aria-expanded", String(isOpening));
+        if (isOpening) helpPanelClose.focus();
+      });
+      helpPanelClose.addEventListener("click", () => closeHelpPanel());
+      helpPanel.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeHelpPanel(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !helpPanel.hidden) closeHelpPanel();
+      });
+    </script>
+  </body>
+</html>
